@@ -4,7 +4,12 @@ import { FormEvent, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import { useStudent } from "@/lib/hooks";
 import { getPendingAmount } from "@/lib/types";
-import { addOneClass, addPayment, removeOneClass } from "@/lib/storage";
+import {
+  addOneClass,
+  addPayment,
+  deleteStudent,
+  removeOneClass,
+} from "@/lib/storage";
 
 export default function StudentDetail() {
   const params = useParams();
@@ -17,7 +22,7 @@ export default function StudentDetail() {
       <div className="flex min-h-dvh flex-col bg-white px-5 pt-safe">
         <button
           type="button"
-          onClick={() => router.back()}
+          onClick={() => router.replace("/")}
           className="mt-5 h-12 self-start rounded-full bg-ios-soft px-5 text-[16px] font-semibold"
         >
           返回
@@ -30,6 +35,15 @@ export default function StudentDetail() {
   }
 
   const pending = getPendingAmount(student);
+
+  function handleDelete() {
+    const confirmed = window.confirm(`确定删除「${student?.name}」吗？`);
+    if (!confirmed) return;
+
+    deleteStudent(id);
+    router.replace("/");
+  }
+
   return (
     <div className="min-h-dvh bg-white text-ios-text">
       <div className="mx-auto flex min-h-dvh max-w-md flex-col px-5 pt-safe">
@@ -110,6 +124,14 @@ export default function StudentDetail() {
           </section>
 
           <AddPaymentForm studentId={id} />
+
+          <button
+            type="button"
+            onClick={handleDelete}
+            className="h-14 w-full rounded-3xl bg-ios-red/10 text-[17px] font-bold text-ios-red active:scale-[0.99]"
+          >
+            删除学生
+          </button>
         </main>
       </div>
     </div>
@@ -201,13 +223,13 @@ function AddPaymentForm({ studentId }: { studentId: string }) {
         <button
           type="button"
           onClick={() => setShow(false)}
-          className="h-13 rounded-3xl bg-ios-soft text-[16px] font-bold"
+          className="h-14 rounded-3xl bg-ios-soft text-[16px] font-bold"
         >
           取消
         </button>
         <button
           type="submit"
-          className="h-13 rounded-3xl bg-ios-text text-[16px] font-bold text-white"
+          className="h-14 rounded-3xl bg-ios-text text-[16px] font-bold text-white"
         >
           确认
         </button>

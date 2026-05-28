@@ -90,6 +90,10 @@ export function addPayment(studentId: string, amount: number, date: string) {
   }));
 }
 
+export function deleteStudent(id: string) {
+  saveStudents(getStudents().filter((student) => student.id !== id));
+}
+
 export function addStudent(input: {
   name: string;
   group: string;
