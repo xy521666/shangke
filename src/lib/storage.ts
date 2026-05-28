@@ -1,6 +1,7 @@
 import { Student } from "./types";
 
 const STORAGE_KEY = "shangke-students";
+const STORAGE_INITIALIZED_KEY = "shangke-students-initialized";
 const EMPTY_STUDENTS: Student[] = [];
 
 let cachedRaw: string | null = null;
@@ -51,6 +52,7 @@ export function saveStudents(students: Student[]) {
   cachedStudents = students;
   cachedRaw = JSON.stringify(students);
   localStorage.setItem(STORAGE_KEY, cachedRaw);
+  localStorage.setItem(STORAGE_INITIALIZED_KEY, "true");
   notify();
 }
 
@@ -124,6 +126,9 @@ export function addStudent(input: {
 }
 
 export function seedIfEmpty() {
+  if (typeof window === "undefined") return;
+  if (localStorage.getItem(STORAGE_INITIALIZED_KEY) === "true") return;
+
   if (getStudents().length > 0) return;
 
   const seed: Student[] = [
