@@ -1,0 +1,122 @@
+@import "tailwindcss";
+
+:root {
+  --ios-blue: #007aff;
+  --ios-red: #ff3b30;
+  --ios-orange: #ff9f0a;
+  --ios-green: #34c759;
+  --ios-gray: #8e8e93;
+  --ios-bg: #ffffff;
+  --ios-soft: #f5f5f7;
+  --ios-card: #ffffff;
+  --ios-separator: #e5e5ea;
+  --ios-text: #111111;
+  --ios-text-secondary: #7c7c80;
+}
+
+@theme inline {
+  --color-ios-blue: var(--ios-blue);
+  --color-ios-red: var(--ios-red);
+  --color-ios-orange: var(--ios-orange);
+  --color-ios-green: var(--ios-green);
+  --color-ios-gray: var(--ios-gray);
+  --color-ios-bg: var(--ios-bg);
+  --color-ios-soft: var(--ios-soft);
+  --color-ios-card: var(--ios-card);
+  --color-ios-separator: var(--ios-separator);
+  --color-ios-text: var(--ios-text);
+  --color-ios-text-secondary: var(--ios-text-secondary);
+  --shadow-card: 0 18px 45px rgb(15 23 42 / 0.08);
+  --shadow-soft: 0 10px 24px rgb(15 23 42 / 0.12);
+  --shadow-floating: 0 24px 70px rgb(15 23 42 / 0.22);
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  background: var(--ios-bg);
+  color: var(--ios-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
+    "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.pt-safe {
+  padding-top: env(safe-area-inset-top);
+}
+
+.pb-safe {
+  padding-bottom: max(1.25rem, env(safe-area-inset-bottom));
+}
+
+.ios-icon-button {
+  display: inline-flex;
+  width: 44px;
+  height: 44px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--ios-soft);
+  color: var(--ios-text);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.ios-icon-button:active,
+.ios-round-button:active {
+  transform: scale(0.96);
+  opacity: 0.82;
+}
+
+.ios-round-button {
+  display: inline-flex;
+  width: 58px;
+  height: 58px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  background: var(--ios-soft);
+  font-size: 34px;
+  font-weight: 650;
+  line-height: 1;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+
+.ios-plus-button {
+  background: #111111;
+  color: #ffffff;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 0.22);
+  border: 2px solid rgb(255 255 255 / 0.92);
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
